@@ -1,0 +1,43 @@
+# BookedOut website + backend. Cloudflare reads this file every time you push to GitHub.
+# To change a setting: edit the value below on GitHub, commit, and the site updates in about a minute.
+# Secrets (Stripe keys, admin password) do NOT go in this file. See SETUP.md.
+
+name = "bookedout-site"            # must match the Worker name in Cloudflare
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/", "/api/*", "/admin", "/admin/*"]
+
+[observability]
+enabled = true
+
+# Created automatically on your first deploy. No IDs needed.
+[[d1_databases]]
+binding = "DB"
+database_name = "bookedout-db"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "bookedout-files"
+
+[vars]
+WHATSAPP = ""            # your WhatsApp number with country code, e.g. 447700900123
+META_PIXEL_ID = ""       # from Meta Events Manager, e.g. 1234567890123456
+GA4_ID = ""              # optional, e.g. G-ABC123XYZ
+STRIPE_WEBSITE = ""      # Stripe Payment Link for the £149 website, e.g. https://buy.stripe.com/...
+STRIPE_STARTER = ""      # £199/mo
+STRIPE_GROWTH = ""       # £299/mo
+STRIPE_COMPLETE = ""     # £349/mo
+COMPANY_LINE = ""        # footer, e.g. HNB Direct Ltd, company no. 12345678, registered address ...
+GO_LIVE_ANSWER = ""      # FAQ answer to "How quickly can my website go live?"
+EMAIL_FROM = ""          # e.g. alerts@yourdomain.co.uk (needs Email Routing, see SETUP.md step 7)
+EMAIL_TO = ""            # where alerts go; must be a verified address in Email Routing
+ACCESS_TEAM_DOMAIN = ""  # optional, e.g. bookedout.cloudflareaccess.com (SETUP.md step 8)
+ACCESS_AUD = ""          # optional, the Access application's AUD tag
+
+# Email alerts. Remove the # from the two lines below once Email Routing is on (SETUP.md step 7).
+# [[send_email]]
+# name = "EMAIL"
