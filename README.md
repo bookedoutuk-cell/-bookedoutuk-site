@@ -6,7 +6,7 @@ The BookedOut trades & home services website plus its backend, running on one Cl
 - `src/index.js`: the backend. It handles:
   - Stripe payments (webhook)
   - the welcome form and photo uploads
-  - email alerts
+  - email alerts 
   - the private `/admin` page
 - `wrangler.toml`: settings (WhatsApp number, Stripe links, pixel ID and so on)
 - `schema.sql`: the database tables, for reference only; the backend creates them by itself
