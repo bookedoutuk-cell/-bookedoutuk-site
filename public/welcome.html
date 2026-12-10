@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Welcome to BookedOut | Tell us about your business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD43B'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2315171A'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F5EF;color:#15171A;font:16px/1.5 Inter,Arial,sans-serif}
+h1,h2,.logo{font-family:Archivo,Inter,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid #E4E1D8}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:64px}
+.badge{width:36px;height:36px;border-radius:10px;background:#FFD43B;display:flex;align-items:center;justify-content:center}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:inherit}
+.hero{padding:36px 0 18px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#DCFCE7;color:#15803D;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(30px,6.5vw,44px);line-height:1.08;margin:14px 0 10px}
+.lead{color:#3D4148;font-size:18px;margin:0}
+.card{background:#fff;border-radius:22px;padding:clamp(18px,4vw,30px);margin:18px 0}
+.card h2{font-size:22px;margin:0 0 4px}
+.card .sub{color:#5A5E66;font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+label .hint{font-weight:500;color:#5A5E66;font-size:13px}
+input,textarea,select{font:inherit;font-weight:500;border:2px solid #D9D5CA;border-radius:12px;padding:12px 14px;background:#fff;color:inherit;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#15171A}
+.full{grid-column:1/-1}
+.drop{border:2px dashed #C9C5BA;border-radius:16px;padding:24px;text-align:center;background:#F7F5EF;cursor:pointer}
+.drop.over{border-color:#15171A;background:#FFF8DC}
+.drop b{display:block;font-size:17px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:14px}
+.thumbs div{position:relative}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(21,23,26,.8);color:#fff;font-weight:800;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none}
+.btn-cta{background:#FF7A1A;color:#15171A}
+.btn-wa{background:#1EBE5D;color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 40px}
+.err{background:#FEE2E2;color:#991B1B;border-radius:12px;padding:12px 14px;font-weight:600;display:none}
+.bar{height:8px;background:#F0EDE4;border-radius:999px;overflow:hidden;display:none;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:#FF7A1A;transition:width .2s}
+.done{display:none}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="badge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15171A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></div><a class="logo" href="/">BookedOut</a></div></header>
+
+<main class="wrap">
+<div id="formview">
+<section class="hero">
+<span class="pill" id="paidpill">&#10003; Payment received</span>
+<h1 id="greet">Thanks! Now tell us about your business.</h1>
+<p class="lead">About 10 minutes. We use this to write your website. Anything you&#8217;re not sure about, leave blank and we&#8217;ll ask.</p>
+</section>
+
+<form id="ob" novalidate>
+<input type="hidden" name="session_id" id="session_id">
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+
+<div class="card">
+<h2>Your business</h2>
+<p class="sub">How customers will see you.</p>
+<div class="grid">
+<label>Business name<input name="business_name" id="business_name" required maxlength="120"></label>
+<label>What you do<input name="trade" placeholder="e.g. Roofer" required maxlength="80"></label>
+<label>Your name<input name="contact_name" id="contact_name" required maxlength="80"></label>
+<label>Phone for customers<input name="phone" id="phone" type="tel" required maxlength="30"></label>
+<label>WhatsApp number <span class="hint">If different</span><input name="whatsapp" type="tel" maxlength="30"></label>
+<label>Email for enquiries<input name="email" id="email" type="email" required maxlength="120"></label>
+<label class="full">Areas you cover<input name="areas" placeholder="e.g. Oldham, Royton, Shaw, Chadderton" maxlength="400"></label>
+<label class="full">Opening hours<input name="hours" placeholder="e.g. Mon to Fri 8 to 6, Sat 9 to 1, emergencies 24/7" maxlength="300"></label>
+</div>
+</div>
+
+<div class="card">
+<h2>What you offer</h2>
+<p class="sub">We turn this into your website wording.</p>
+<div class="grid">
+<label class="full">Services <span class="hint">One per line, with a &#8220;from&#8221; price if you like</span><textarea name="services" maxlength="3000" placeholder="Roof repairs&#10;Re-roofs&#10;Flat roofs&#10;Guttering"></textarea></label>
+<label class="full">What makes you different? <span class="hint">Guarantees, years in business, same-day callouts</span><textarea name="about" maxlength="3000"></textarea></label>
+<label>Any offer right now? <span class="hint">Optional</span><input name="offer" maxlength="300"></label>
+<label>Accreditations <span class="hint">e.g. Gas Safe, TrustMark</span><input name="accreditations" maxlength="300"></label>
+<label>Your Google reviews link <span class="hint">Optional</span><input name="reviews_link" type="url" maxlength="400"></label>
+<label>Current website <span class="hint">If you have one</span><input name="current_site" type="url" maxlength="400"></label>
+<label class="full">Web address you&#8217;d like <span class="hint">e.g. northside-roofing</span><input name="subdomain" maxlength="60"></label>
+</div>
+</div>
+
+<div class="card">
+<h2>Photos</h2>
+<p class="sub">Real photos of your work, your van, you and your team. Up to 15 photos, 10MB each. You can send more on WhatsApp any time.</p>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Add photos">
+<b>Tap to add photos</b><span class="hint">or drag them here</span>
+<input id="files" type="file" accept="image/*" multiple hidden>
+</div>
+<div class="thumbs" id="thumbs"></div>
+<label style="margin-top:14px">Logo <span class="hint">Optional</span><input id="logo" type="file" accept="image/*"></label>
+</div>
+
+<div class="err" id="err" role="alert"></div>
+<div class="bar" id="bar"><i></i></div>
+<div class="actions">
+<button class="btn btn-cta" type="submit" id="send">Send to BookedOut</button>
+<a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">Rather do it on WhatsApp</a>
+</div>
+</form>
+</div>
+
+<section class="done" id="done">
+<div class="hero">
+<span class="pill">&#10003; All sent</span>
+<h1>Got it. We&#8217;re on it.</h1>
+<p class="lead">We&#8217;ve got your details and photos. Here&#8217;s what happens next:</p>
+</div>
+<div class="card">
+<ol class="steps">
+<li>We write and build your website.</li>
+<li>We send you a link to check it over on WhatsApp.</li>
+<li>You tell us any changes, then it goes live.</li>
+</ol>
+</div>
+<div class="actions"><a class="btn btn-wa" id="wa2" href="#" target="_blank" rel="noopener">Send more photos on WhatsApp</a></div>
+</section>
+</main>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var sid = params.get('session_id') || '';
+  document.getElementById('session_id').value = sid;
+  var waText = encodeURIComponent("Hi BookedOut, I've just paid and want to send my details");
+  fetch('/api/config').then(function (r) { return r.json(); }).then(function (c) {
+    ['wa', 'wa2'].forEach(function (id) { var a = document.getElementById(id); if (c.whatsapp) a.href = 'https://wa.me/' + c.whatsapp + '?text=' + waText; else a.style.display = 'none'; });
+  }).catch(function () {});
+  if (!sid) document.getElementById('paidpill').style.display = 'none';
+
+  // greet + prefill from the Stripe checkout
+  if (sid) fetch('/api/session?session_id=' + encodeURIComponent(sid)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return;
+    var first = (d.name || '').split(' ')[0];
+    document.getElementById('greet').textContent = (first ? 'Thanks ' + first + '! ' : 'Thanks! ') + (d.plan ? "You're on " + d.plan + '. ' : '') + 'Now tell us about your business.';
+    [['business_name', d.business_name], ['contact_name', d.name], ['phone', d.phone], ['email', d.email]].forEach(function (p) {
+      var el = document.getElementById(p[0]); if (p[1] && !el.value) el.value = p[1];
+    });
+  }).catch(function () {});
+
+  // photos
+  var MAX = 15, MAXB = 10 * 1024 * 1024, picked = [];
+  var drop = document.getElementById('drop'), files = document.getElementById('files'), thumbs = document.getElementById('thumbs');
+  function add(list) {
+    for (var i = 0; i < list.length && picked.length < MAX; i++) {
+      var f = list[i];
+      if (!/^image\//.test(f.type)) continue;
+      if (f.size > MAXB) { showErr(f.name + ' is over 10MB, so it was skipped. Send it on WhatsApp instead.'); continue; }
+      picked.push(f);
+    }
+    draw();
+  }
+  function draw() {
+    thumbs.innerHTML = '';
+    picked.forEach(function (f, i) {
+      var d = document.createElement('div'), im = document.createElement('img'), b = document.createElement('button');
+      im.src = URL.createObjectURL(f); im.alt = ''; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Remove photo');
+      b.onclick = function () { picked.splice(i, 1); draw(); };
+      d.appendChild(im); d.appendChild(b); thumbs.appendChild(d);
+    });
+  }
+  drop.onclick = function () { files.click(); };
+  drop.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); files.click(); } };
+  files.onchange = function () { add(files.files); files.value = ''; };
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { add(e.dataTransfer.files); });
+
+  var err = document.getElementById('err');
+  function showErr(m) { err.textContent = m; err.style.display = 'block'; }
+
+  // submit
+  var form = document.getElementById('ob'), send = document.getElementById('send'), bar = document.getElementById('bar');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); err.style.display = 'none';
+    var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
+    if (missing.length) { showErr('Please fill in: ' + missing.map(function (el) { return el.parentNode.firstChild.textContent.trim(); }).join(', ')); missing[0].focus(); return; }
+    var fd = new FormData(form);
+    picked.forEach(function (f) { fd.append('photos', f, f.name); });
+    var logo = document.getElementById('logo').files[0]; if (logo) fd.append('logo', logo, logo.name);
+    send.disabled = true; send.textContent = 'Sending…'; bar.style.display = 'block';
+    var x = new XMLHttpRequest();
+    x.open('POST', '/api/onboarding');
+    x.upload.onprogress = function (ev) { if (ev.lengthComputable) bar.firstChild.style.width = Math.round(ev.loaded / ev.total * 100) + '%'; };
+    x.onload = function () {
+      var ok = x.status >= 200 && x.status < 300, body = {};
+      try { body = JSON.parse(x.responseText); } catch (e2) {}
+      if (ok) { document.getElementById('formview').style.display = 'none'; document.getElementById('done').style.display = 'block'; scrollTo(0, 0); return; }
+      showErr(body.error || 'Something went wrong. Please try again, or send it on WhatsApp.'); reset();
+    };
+    x.onerror = function () { showErr('Connection problem. Please try again, or send it on WhatsApp.'); reset(); };
+    x.send(fd);
+  });
+  function reset() { send.disabled = false; send.textContent = 'Send to BookedOut'; bar.style.display = 'none'; }
+})();
+</script>
+</body>
+</html>
