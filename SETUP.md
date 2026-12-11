@@ -34,30 +34,19 @@ If the deploy says R2 isn't enabled, go to **R2** in the sidebar, click **Enable
 
 **Using the old Pages project you uploaded?** Move your web address over to this Worker (step 8), then delete the Pages project.
 
-## 3. Make the four Stripe Payment Links
+## 3. Let the site take payments (cart page)
 
-In Stripe, go to **Product catalogue → Add product** and create these four:
+The plan buttons open your cart page (`/checkout`). There, people pick a plan and add-ons (own web address £10/month, 8 social media posts £40/month, business card & leaflet design £50 one-off), then pay on Stripe's secure page. You don't need to make products or Payment Links in Stripe: the prices live in `CART_PLANS` and `CART_ADDONS` in `src/index.js`.
 
-| Product | Price |
-|---|---|
-| Website | £149, one-off |
-| Starter | £199, recurring monthly |
-| Growth | £299, recurring monthly |
-| Complete | £349, recurring monthly |
+1. In Stripe, go to **Developers → API keys → Create restricted key**. Name it `BookedOut website`.
+2. Set **Checkout Sessions** to **Write**. Leave everything else as None. (If a test payment later shows an error about permissions, also set **Products** and **Prices** to Write.)
+3. Copy the key (it starts `rk_test_` in test mode).
+4. In Cloudflare, open the Worker → **Settings → Variables and Secrets → Add**, set **Type: Secret**, name `STRIPE_SECRET_KEY`, paste it, and click **Deploy**.
+5. In Stripe, go to **Settings → Billing → Customer portal** and turn it on, so customers can cancel or update their card themselves.
 
-The backend works out which plan someone bought from the amount. Keep these exact prices; if you change one, change `PLANS` in `src/index.js` too.
+After paying, people land on the welcome form automatically, prefilled with their details. The admin page shows exactly what they bought (e.g. "Starter + Your own web address + Logo design") and their monthly amount.
 
-Then, for each product, click **Create payment link** and set:
-
-- **Collect customers' phone numbers:** on.
-- **Add custom field:** type **Text**, label `Business name`.
-- **After payment:** choose **Don't show confirmation page**, then redirect to the URL below. Paste it exactly, including the curly brackets:
-
-  ```
-  https://YOUR-SITE/welcome?session_id={CHECKOUT_SESSION_ID}
-  ```
-
-Also go to **Settings → Billing → Customer portal** and turn it on, so customers can cancel or update their card themselves.
+Until the key is added, the cart page shows a message asking people to WhatsApp you (or sends them to an old Payment Link if you've put one in `wrangler.toml`).
 
 ## 4. Put your settings in `wrangler.toml`
 
@@ -66,7 +55,6 @@ Also go to **Settings → Billing → Customer portal** and turn it on, so custo
    - `WHATSAPP`
    - `META_PIXEL_ID`
    - `GA4_ID` (optional)
-   - the four `STRIPE_` links
    - `COMPANY_LINE`
    - `GO_LIVE_ANSWER`
 3. Click **Commit changes**.
@@ -93,10 +81,6 @@ This is how Stripe tells the site about sales.
 5. In Cloudflare, open the Worker and go to **Settings → Variables and Secrets → Add**.
 6. Set **Type: Secret**, name `STRIPE_WEBHOOK_SECRET`, paste the value, and click **Deploy**.
 
-**Optional, for faster form prefill:**
-1. In Stripe, go to **Developers → API keys → Create restricted key**.
-2. Give it **Checkout Sessions: Read** and nothing else.
-3. Add it in Cloudflare as a **Secret** named `STRIPE_SECRET_KEY`.
 
 ## 6. Switch on your admin page
 
@@ -124,7 +108,7 @@ Until this is done, nothing breaks: you just check the admin page instead of get
 
 1. Open the Worker and go to **Settings → Domains & Routes → Add → Custom domain**.
 2. Enter e.g. `bookedout.co.uk` (the domain must be on your Cloudflare account).
-3. Update the redirect URL in all four Payment Links (step 3) and the webhook URL (step 5) to the new address.
+3. Update the webhook URL (step 5) to the new address.
 
 **Optional, a stronger admin login:**
 1. In Cloudflare, go to **Zero Trust → Access → Applications** and add a self-hosted app for `yourdomain/admin` that allows only your email.
@@ -134,17 +118,16 @@ Until this is done, nothing breaks: you just check the admin page instead of get
 ## 9. Test, then go live
 
 1. **Test in Stripe test mode:**
-   1. Open your site and click **Choose Growth**.
+   1. Open your site, click **Choose Starter**, tick an add-on and click **Continue to payment**.
    2. Pay with card `4242 4242 4242 4242`, any future date and any CVC.
    3. Check that you land on the welcome form, prefilled with your name.
    4. Fill it in and add a couple of photos.
    5. Check that the admin page shows the sale and the form, with the photos.
    6. If email is set up, check that two emails arrived.
 2. **Switch Stripe to live:**
-   1. Remake the four Payment Links in live mode.
-   2. Paste the live links into `wrangler.toml`.
-   3. Add a live-mode webhook (step 5).
-   4. Replace the `STRIPE_WEBHOOK_SECRET` secret with the live one.
+   1. Make a live-mode restricted key (step 3) and replace the `STRIPE_SECRET_KEY` secret with it.
+   2. Add a live-mode webhook (step 5).
+   3. Replace the `STRIPE_WEBHOOK_SECRET` secret with the live one.
 
 ---
 
@@ -158,3 +141,27 @@ The website files are in `public/`. `index.html` is the homepage. The `{{WHATSAP
 - Email Routing to your own verified inbox is free.
 - If you outgrow the free tier, Workers Paid is $5/month.
 - Stripe takes its normal card fees.
+
+## Adding a client website (e.g. cozyandcool.bookedoutuk.com)
+
+1. Put the client's site files in a new folder `public/_sites/<name>/` (the folder name becomes the address: lowercase letters, numbers and dashes). `index.html` must be in that folder.
+2. Add `public/_sites/<name>/_site.json`:
+   `{"name": "Business Ltd", "email": "enquiries@example.co.uk", "meta_pixel": ""}`
+   - `email`: where their quote forms are emailed (must be verified in Email Routing, step 7).
+   - `meta_pixel`: their Meta pixel ID (numbers only) once you've made one. Leave empty until then. When it's filled in, the site shows a cookie message and, if the visitor accepts, sends PageView, Contact (call/WhatsApp/email tap) and Lead (quote form) events.
+   This repo is public, so never put passwords in this file.
+3. Upload to GitHub. Cloudflare redeploys in about a minute.
+4. In Cloudflare: Workers & Pages → your Worker → Settings → Domains & Routes → Add → Custom domain → `<name>.bookedoutuk.com`.
+5. Client results page at `<name>.bookedoutuk.com/dashboard`: in your Worker → Settings → Variables and Secrets, add a secret called `CLIENT_PASSWORDS` with one entry per client, e.g.
+   `{"cozyandcool":"a-long-random-password"}`
+   For the next client, edit the secret and add another entry: `{"cozyandcool":"...","nextclient":"..."}`. Each password must be at least 10 characters. Any username works.
+
+### Running their ads
+- Put these URL parameters on every Meta ad (Ad → Destination → URL parameters): `utm_source=meta&utm_medium=paid`
+- Google ads are recognised automatically (auto-tagging adds gclid).
+- Taps and quote forms from those visits are counted as "From your ads" in /admin and on the client's results page.
+
+What happens automatically:
+- Any form on the site is saved and shows up in /admin and on their results page, and is emailed to you and the client. The visitor then sees the form's own "thanks" page.
+- Every tap on a call, WhatsApp or email link is counted, with where the visitor came from (Meta ads, Google ads, social, Google search, direct).
+- Files starting with `_` (like `_site.json`) are never shown to visitors.
